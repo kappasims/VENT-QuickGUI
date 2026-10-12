@@ -232,9 +232,9 @@ namespace QuickGUI
 		_adjustTabWidth();
 	}
 
-	void Tab::setText(Ogre::UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	void Tab::setText(Ogre::UTFString s, const Font& font, const ColourValue& cv)
 	{
-		Label::setText(s,fp,cv);
+		Label::setText(s,font,cv);
 
 		_adjustTabWidth();
 	}

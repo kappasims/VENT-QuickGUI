@@ -1,6 +1,7 @@
 #ifndef QUICKGUICONSOLE_H
 #define QUICKGUICONSOLE_H
 
+#include "QuickGUIFont.h"
 #include "QuickGUIConsoleEnums.h"
 #include "QuickGUIConsoleInputHandler.h"
 #include "QuickGUIComponentWidget.h"
@@ -82,7 +83,7 @@ namespace QuickGUI
 		/**
 		* Adds text to the output Display area.
 		*/
-		void addDisplayAreaText(Ogre::UTFString s, Ogre::FontPtr fp, const ColourValue& cv);
+		void addDisplayAreaText(Ogre::UTFString s, const Font& font, const ColourValue& cv);
 		/**
 		* Adds text to the output Display area.
 		*/
@@ -98,7 +99,7 @@ namespace QuickGUI
 		/**
 		* Adds text to this object.
 		*/
-		void addInputBoxText(Ogre::UTFString s, Ogre::FontPtr fp, const ColourValue& cv);
+		void addInputBoxText(Ogre::UTFString s, const Font& font, const ColourValue& cv);
 		/**
 		* Adds text to this object.
 		*/
@@ -216,7 +217,7 @@ namespace QuickGUI
 		/**
 		* Sets the text for this object.
 		*/
-		void setInputBoxText(Ogre::UTFString s, Ogre::FontPtr fp, const ColourValue& cv);
+		void setInputBoxText(Ogre::UTFString s, const Font& font, const ColourValue& cv);
 		/**
 		* Sets the Text using Text Segments.
 		*/

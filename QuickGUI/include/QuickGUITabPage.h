@@ -1,6 +1,7 @@
 #ifndef QUICKGUITABPAGE_H
 #define QUICKGUITABPAGE_H
 
+#include "QuickGUIFont.h"
 #include "QuickGUIComponentWidget.h"
 #include "QuickGUIPanel.h"
 
@@ -129,7 +130,7 @@ namespace QuickGUI
 		/**
 		* Sets the text for this object.
 		*/
-		void setTabText(Ogre::UTFString s, Ogre::FontPtr fp, const ColourValue& cv);
+		void setTabText(Ogre::UTFString s, const Font& font, const ColourValue& cv);
 		/**
 		* Sets the text for this object.
 		*/

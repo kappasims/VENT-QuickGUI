@@ -431,9 +431,9 @@ namespace QuickGUI
 		}
 	}
 
-	void TabPage::setTabText(Ogre::UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	void TabPage::setTabText(Ogre::UTFString s, const Font& font, const ColourValue& cv)
 	{
-		mTab->setText(s,fp,cv);
+		mTab->setText(s,font,cv);
 	}
 
 	void TabPage::setTabText(Ogre::UTFString s, const Ogre::String& fontName, const ColourValue& cv)

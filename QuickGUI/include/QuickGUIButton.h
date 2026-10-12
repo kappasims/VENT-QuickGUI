@@ -1,6 +1,7 @@
 #ifndef QUICKGUIBUTTON_H
 #define QUICKGUIBUTTON_H
 
+#include "QuickGUIFont.h"
 #include "QuickGUILabel.h"
 
 namespace QuickGUI
@@ -84,7 +85,7 @@ namespace QuickGUI
 		/**
 		* Sets the text for this object.
 		*/
-		void setText(Ogre::UTFString s, Ogre::FontPtr fp, const ColourValue& cv);
+		void setText(Ogre::UTFString s, const Font& font, const ColourValue& cv);
 		/**
 		* Sets the text for this object.
 		*/

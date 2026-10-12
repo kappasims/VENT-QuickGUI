@@ -1,6 +1,7 @@
 #ifndef QUICKGUIWINDOW_H
 #define QUICKGUIWINDOW_H
 
+#include "QuickGUIFont.h"
 #include "QuickGUIPanel.h"
 
 #include "OgreHardwarePixelBuffer.h"
@@ -190,7 +191,7 @@ namespace QuickGUI
 		/**
 		* Sets the text for this object.
 		*/
-		void setTitleBarText(Ogre::UTFString s, Ogre::FontPtr fp, const ColourValue& cv);
+		void setTitleBarText(Ogre::UTFString s, const Font& font, const ColourValue& cv);
 		/**
 		* Sets the text for this object.
 		*/

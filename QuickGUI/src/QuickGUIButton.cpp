@@ -205,11 +205,11 @@ namespace QuickGUI
 		redraw();
 	}
 
-	void Button::setText(Ogre::UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	void Button::setText(Ogre::UTFString s, const Font& font, const ColourValue& cv)
 	{
 		mText->setAllottedWidth(mClientDimensions.size.width);
 
-		TextUser::setText(s,fp,cv);
+		TextUser::setText(s,font,cv);
 	}
 
 	void Button::setText(Ogre::UTFString s, const Ogre::String& fontName, const ColourValue& cv)
