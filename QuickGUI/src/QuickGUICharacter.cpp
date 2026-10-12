@@ -3,7 +3,7 @@
 
 namespace QuickGUI
 {
-	Character::Character(Ogre::UTFString::code_point cp, const Font& f, ColourValue cv) :
+	Character::Character(UTFString::code_point cp, const Font& f, ColourValue cv) :
 		codePoint(cp),
 		colorValue(cv.r,cv.g,cv.b,cv.a),
 		font(&f),

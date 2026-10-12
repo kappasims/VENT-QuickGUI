@@ -8,14 +8,14 @@
 #include "QuickGUIFont.h"
 
 #include "OgreColourValue.h"
-#include "OgreUTFString.h"
+#include "QuickGUIUTFString.h"
 
 namespace QuickGUI
 {
 	class _QuickGUIExport Character
 	{
 	public:
-		Character(Ogre::UTFString::code_point cp, const Font& f, ColourValue cv);		
+		Character(UTFString::code_point cp, const Font& f, ColourValue cv);
 
 		/**
 		* Returns true if this character is highlighted, false otherwise.
@@ -61,7 +61,7 @@ namespace QuickGUI
 		Rect getAdvanceRect() const { return Rect(Point(getPenPosition(),dimensions.position.y),Size(mAdvance,dimensions.size.height)); }
 
 		/// Code point of the glyph
-		Ogre::UTFString::code_point codePoint;
+		UTFString::code_point codePoint;
 		/// Color of the character when drawn.
 		ColourValue colorValue;
 		/// Position is relative to the parent TextLine
