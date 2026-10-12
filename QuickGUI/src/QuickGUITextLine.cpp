@@ -106,7 +106,10 @@ namespace QuickGUI
 
 			float advance = mLargestFont->getGlyphAdvance(mMaskSymbol);
 
-			Point p(mLargestFont->getGlyphBearing(mMaskSymbol),mCharacters.front()->dimensions.position.y);
+			// An asterisk is drawn near the top of its bitmap, so center what the glyph shows in the line.
+			float maskShift = (mLargestFont->getHeight() / 2.0f) - mLargestFont->getGlyphInkCenter(mMaskSymbol);
+
+			Point p(mLargestFont->getGlyphBearing(mMaskSymbol),mCharacters.front()->dimensions.position.y + maskShift);
 			p.roundUp();
 
 			for(std::vector<Character*>::iterator it = mCharacters.begin(); it != --(mCharacters.end()); ++it)

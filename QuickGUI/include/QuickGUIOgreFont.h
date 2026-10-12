@@ -25,6 +25,7 @@ namespace QuickGUI
 		Size getGlyphBitmapSize(UTFString::code_point cp) const;
 		float getGlyphBearing(UTFString::code_point cp) const;
 		float getGlyphDesignAdvance(UTFString::code_point cp) const;
+		float getGlyphInkCenter(UTFString::code_point cp) const;
 		void saveTextureToFile(const std::string& fileName) const;
 
 	protected:

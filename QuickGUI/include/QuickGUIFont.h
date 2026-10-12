@@ -52,6 +52,10 @@ namespace QuickGUI
 		*/
 		virtual float getGlyphDesignAdvance(UTFString::code_point cp) const = 0;
 		/**
+		* Returns the vertical center in pixels of the visible part of a glyph, from the top of its bitmap.
+		*/
+		virtual float getGlyphInkCenter(UTFString::code_point cp) const = 0;
+		/**
 		* Saves the texture that holds the glyph bitmaps to file.
 		*/
 		virtual void saveTextureToFile(const std::string& fileName) const = 0;
