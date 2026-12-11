@@ -131,6 +131,8 @@ namespace QuickGUI
 		* Sets the text for this object.
 		*/
 		void setTabText(UTFString s, const Font& font, const ColourValue& cv);
+		QUICKGUI_DEPRECATED("Use the overload that takes a Font from Root::getFont.")
+		void setTabText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv);
 		/**
 		* Sets the text for this object.
 		*/

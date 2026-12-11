@@ -255,6 +255,132 @@ namespace QuickGUI
         }
     }
 
+    Ogre::FontPtr Text::getFirstAvailableFont()
+    {
+        return Ogre::FontManager::getSingleton().getResourceIterator().getNext().staticCast<Ogre::Font>();
+    }
+
+    Ogre::FontPtr Text::getFont(const std::string& fontName)
+    {
+        Ogre::FontPtr fp = static_cast<Ogre::FontPtr>(Ogre::FontManager::getSingleton().getByName(fontName));
+        // Make sure the font is loaded
+        fp->load();
+
+        return fp;
+    }
+
+    float Text::getFontHeight(const std::string& fontName)
+    {
+        return Root::getSingleton().getFont(fontName).getHeight();
+    }
+
+    float Text::getFontHeight(Ogre::FontPtr fp)
+    {
+        return Root::getSingleton().getFont(fp->getName()).getHeight();
+    }
+
+    Ogre::TexturePtr Text::getFontTexture(const std::string& fontName)
+    {
+        return static_cast<Ogre::TexturePtr>(Ogre::TextureManager::getSingleton().getByName(Root::getSingleton().getFont(fontName).getTextureName()));
+    }
+
+    Ogre::TexturePtr Text::getFontTexture(Ogre::FontPtr fp)
+    {
+        return static_cast<Ogre::TexturePtr>(Ogre::TextureManager::getSingleton().getByName(Root::getSingleton().getFont(fp->getName()).getTextureName()));
+    }
+
+    std::string Text::getFontTextureName(const std::string& fontName)
+    {
+        return Root::getSingleton().getFont(fontName).getTextureName();
+    }
+
+    std::string Text::getFontTextureName(Ogre::FontPtr fp)
+    {
+        return Root::getSingleton().getFont(fp->getName()).getTextureName();
+    }
+
+    float Text::getGlyphHeight(const std::string& fontName, UTFString::code_point cp)
+    {
+        return Root::getSingleton().getFont(fontName).getGlyphHeight(cp);
+    }
+
+    float Text::getGlyphHeight(Ogre::FontPtr fp, UTFString::code_point cp)
+    {
+        return Root::getSingleton().getFont(fp->getName()).getGlyphHeight(cp);
+    }
+
+    UVRect Text::getGlyphUVCoords(const std::string& fontName, UTFString::code_point cp)
+    {
+        return Root::getSingleton().getFont(fontName).getGlyphUVCoords(cp);
+    }
+
+    UVRect Text::getGlyphUVCoords(Ogre::FontPtr fp, UTFString::code_point cp)
+    {
+        return Root::getSingleton().getFont(fp->getName()).getGlyphUVCoords(cp);
+    }
+
+    Size Text::getGlyphSize(const std::string& fontName, UTFString::code_point cp)
+    {
+        const Font& font = Root::getSingleton().getFont(fontName);
+        return Size(font.getGlyphAdvance(cp),font.getGlyphHeight(cp));
+    }
+
+    Size Text::getGlyphSize(Ogre::FontPtr fp, UTFString::code_point cp)
+    {
+        const Font& font = Root::getSingleton().getFont(fp->getName());
+        return Size(font.getGlyphAdvance(cp),font.getGlyphHeight(cp));
+    }
+
+    float Text::getGlyphWidth(const std::string& fontName, UTFString::code_point cp)
+    {
+        return Root::getSingleton().getFont(fontName).getGlyphAdvance(cp);
+    }
+
+    float Text::getGlyphWidth(Ogre::FontPtr fp, UTFString::code_point cp)
+    {
+        return Root::getSingleton().getFont(fp->getName()).getGlyphAdvance(cp);
+    }
+
+    float Text::getGlyphAdvance(const std::string& fontName, UTFString::code_point cp)
+    {
+        return Root::getSingleton().getFont(fontName).getGlyphAdvance(cp);
+    }
+
+    float Text::getGlyphAdvance(Ogre::FontPtr fp, UTFString::code_point cp)
+    {
+        return Root::getSingleton().getFont(fp->getName()).getGlyphAdvance(cp);
+    }
+
+    float Text::getGlyphBearing(const std::string& fontName, UTFString::code_point cp)
+    {
+        return Root::getSingleton().getFont(fontName).getGlyphBearing(cp);
+    }
+
+    float Text::getGlyphBearing(Ogre::FontPtr fp, UTFString::code_point cp)
+    {
+        return Root::getSingleton().getFont(fp->getName()).getGlyphBearing(cp);
+    }
+
+    float Text::getTextWidth(const std::string& fontName, UTFString s)
+    {
+        return Root::getSingleton().getFont(fontName).getTextWidth(s);
+    }
+
+    float Text::getTextWidth(Ogre::FontPtr fp, UTFString s)
+    {
+        return Root::getSingleton().getFont(fp->getName()).getTextWidth(s);
+    }
+
+    void Text::saveFontTextureToFile(const std::string& fontName, const std::string& fileName)
+    {
+        Root::getSingleton().getFont(fontName).saveTextureToFile(fileName);
+    }
+
+    void Text::saveFontTextureToFile(Ogre::FontPtr fp, const std::string& fileName)
+    {
+        Root::getSingleton().getFont(fp->getName()).saveTextureToFile(fileName);
+    }
+
 // END STATIC FUNCTIONS
 
     void Text::_checkTextLines()
@@ -1518,4 +1644,19 @@ namespace QuickGUI
     {
         _checkTextLines();
     }
+
+	void Text::addText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	{
+		addText(s,Root::getSingleton().getFont(fp->getName()),cv);
+	}
+
+	void Text::addTextLine(UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	{
+		addTextLine(s,Root::getSingleton().getFont(fp->getName()),cv);
+	}
+
+	void Text::setText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	{
+		setText(s,Root::getSingleton().getFont(fp->getName()),cv);
+	}
 }

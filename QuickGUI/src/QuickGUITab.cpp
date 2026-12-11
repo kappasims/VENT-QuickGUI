@@ -1,3 +1,4 @@
+#include "QuickGUIRoot.h"
 #include "QuickGUITab.h"
 #include "QuickGUISkinDefinitionManager.h"
 #include "QuickGUITabControl.h"
@@ -267,5 +268,10 @@ namespace QuickGUI
 		mSkinElement = NULL;
 		if(mSkinType != NULL)
 			mSkinElement = mSkinType->getSkinElement(MAIN);
+	}
+
+	void Tab::setText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	{
+		setText(s,Root::getSingleton().getFont(fp->getName()),cv);
 	}
 }

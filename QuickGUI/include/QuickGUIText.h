@@ -10,6 +10,7 @@
 #include "QuickGUIFont.h"
 
 #include "OgreColourValue.h"
+#include <OgreFontManager.h>
 #include "OgrePrerequisites.h"
 #include "OgreTextureManager.h"
 #include "QuickGUIUTFString.h"
@@ -129,6 +130,54 @@ namespace QuickGUI
 		* Converts "\\n" and "\\r" into '\n', and "\\t" into '\t'.
 		*/
 		static void convertTextToWhiteSpace(UTFString& s);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static Ogre::FontPtr getFirstAvailableFont();
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static Ogre::FontPtr getFont(const std::string& fontName);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static float getFontHeight(const std::string& fontName);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static float getFontHeight(Ogre::FontPtr fp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static Ogre::TexturePtr getFontTexture(const std::string& fontName);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static Ogre::TexturePtr getFontTexture(Ogre::FontPtr fp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static std::string getFontTextureName(const std::string& fontName);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static std::string getFontTextureName(Ogre::FontPtr fp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static float getGlyphHeight(const std::string& fontName, UTFString::code_point cp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static float getGlyphHeight(Ogre::FontPtr fp, UTFString::code_point cp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static UVRect getGlyphUVCoords(const std::string& fontName, UTFString::code_point cp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static UVRect getGlyphUVCoords(Ogre::FontPtr fp, UTFString::code_point cp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static Size getGlyphSize(const std::string& fontName, UTFString::code_point cp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static Size getGlyphSize(Ogre::FontPtr fp, UTFString::code_point cp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static float getGlyphWidth(const std::string& fontName, UTFString::code_point cp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static float getGlyphWidth(Ogre::FontPtr fp, UTFString::code_point cp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static float getGlyphAdvance(const std::string& fontName, UTFString::code_point cp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static float getGlyphAdvance(Ogre::FontPtr fp, UTFString::code_point cp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static float getGlyphBearing(const std::string& fontName, UTFString::code_point cp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static float getGlyphBearing(Ogre::FontPtr fp, UTFString::code_point cp);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static float getTextWidth(const std::string& fontName, UTFString s);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static float getTextWidth(Ogre::FontPtr fp, UTFString s);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static void saveFontTextureToFile(const std::string& fontName, const std::string& fileName);
+		QUICKGUI_DEPRECATED("Use Root::getFont and the Font class.")
+		static void saveFontTextureToFile(Ogre::FontPtr fp, const std::string& fileName);
 	public:
 		Text(TextDesc& d);
 		~Text();
@@ -147,6 +196,8 @@ namespace QuickGUI
 		* Adds text to this object.
 		*/
 		void addText(UTFString s, const Font& font, const ColourValue& cv);
+		QUICKGUI_DEPRECATED("Use the overload that takes a Font from Root::getFont.")
+		void addText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv);
 		/**
 		* Adds Text using Text Segments.
 		*/
@@ -155,6 +206,8 @@ namespace QuickGUI
 		* Adds new line of text to this object.
 		*/
 		void addTextLine(UTFString s, const Font& font, const ColourValue& cv);
+		QUICKGUI_DEPRECATED("Use the overload that takes a Font from Root::getFont.")
+		void addTextLine(UTFString s, Ogre::FontPtr fp, const ColourValue& cv);
 		/**
 		* Adds new line of Text using Text Segments.
 		*/
@@ -375,6 +428,8 @@ namespace QuickGUI
 		* Sets the text for this object.
 		*/
 		void setText(UTFString s, const Font& font, const ColourValue& cv);
+		QUICKGUI_DEPRECATED("Use the overload that takes a Font from Root::getFont.")
+		void setText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv);
 		/**
 		* Sets the Text using Text Segments.
 		*/

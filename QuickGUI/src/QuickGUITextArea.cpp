@@ -1008,4 +1008,19 @@ namespace QuickGUI
 
 		_determineScrollBarVisibility();
 	}
+
+	void TextArea::addText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	{
+		addText(s,Root::getSingleton().getFont(fp->getName()),cv);
+	}
+
+	void TextArea::addTextLine(UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	{
+		addTextLine(s,Root::getSingleton().getFont(fp->getName()),cv);
+	}
+
+	void TextArea::setText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	{
+		setText(s,Root::getSingleton().getFont(fp->getName()),cv);
+	}
 }

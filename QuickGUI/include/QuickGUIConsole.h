@@ -84,6 +84,8 @@ namespace QuickGUI
 		* Adds text to the output Display area.
 		*/
 		void addDisplayAreaText(UTFString s, const Font& font, const ColourValue& cv);
+		QUICKGUI_DEPRECATED("Use the overload that takes a Font from Root::getFont.")
+		void addDisplayAreaText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv);
 		/**
 		* Adds text to the output Display area.
 		*/
@@ -100,6 +102,8 @@ namespace QuickGUI
 		* Adds text to this object.
 		*/
 		void addInputBoxText(UTFString s, const Font& font, const ColourValue& cv);
+		QUICKGUI_DEPRECATED("Use the overload that takes a Font from Root::getFont.")
+		void addInputBoxText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv);
 		/**
 		* Adds text to this object.
 		*/
@@ -218,6 +222,8 @@ namespace QuickGUI
 		* Sets the text for this object.
 		*/
 		void setInputBoxText(UTFString s, const Font& font, const ColourValue& cv);
+		QUICKGUI_DEPRECATED("Use the overload that takes a Font from Root::getFont.")
+		void setInputBoxText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv);
 		/**
 		* Sets the Text using Text Segments.
 		*/

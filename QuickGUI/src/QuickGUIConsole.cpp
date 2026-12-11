@@ -353,4 +353,19 @@ namespace QuickGUI
 
 		_updateComponentDimensions();
 	}
+
+	void Console::addDisplayAreaText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	{
+		addDisplayAreaText(s,Root::getSingleton().getFont(fp->getName()),cv);
+	}
+
+	void Console::addInputBoxText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	{
+		addInputBoxText(s,Root::getSingleton().getFont(fp->getName()),cv);
+	}
+
+	void Console::setInputBoxText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	{
+		setInputBoxText(s,Root::getSingleton().getFont(fp->getName()),cv);
+	}
 }

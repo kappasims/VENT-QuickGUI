@@ -784,4 +784,14 @@ namespace QuickGUI
 			mTextCursor->setPosition(p);
 		}
 	}
+
+	void TextBox::addText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	{
+		addText(s,Root::getSingleton().getFont(fp->getName()),cv);
+	}
+
+	void TextBox::setText(UTFString s, Ogre::FontPtr fp, const ColourValue& cv)
+	{
+		setText(s,Root::getSingleton().getFont(fp->getName()),cv);
+	}
 }
